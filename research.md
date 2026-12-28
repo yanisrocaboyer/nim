@@ -76,3 +76,8 @@ Bon, on a vu des cas précis, où le nombre de départ est sois 4, soit 5 soit 8
 
 Déjà, on sait que si l'on commence avec un nombre pair (Avec l'exemple de 4 et 8) il ne vaux mieux pas commencer en premier, avec un nombre impaire il vaux mieux commencer et ramener le nombre d'allumette à un nombre paire, hors si l'on commence par exemple avec 6 allumettes il vaudrait mieux commencer et se retrouver à 4 allumettes pour faire perdre adversaire, de même avec 7 et 5 allumettes, donc il ne serait pas question de nombre pair mais plutôt d'un nombre qui est multiple de 4, car par la même logique il vaudrait mieux commencer si le nombre d'allumettes de départ est de 10 (nombre pair) pour se ramener à 8 et de même par exemple avec 14 où il faudrait se ramener à 12. En bref, le mieux est de se ramener à un nombre qui est multiple de 4. 
 
+Nous allons donc à présent essayer de voir comment on pourrait gagner à chaque coup (en admettant que l'ordinateur choisit le joueur de départ pour le moment)
+
+> Note: Dans le programme finit, ce sera l'humain qui choisira le joueur de départ.
+
+
