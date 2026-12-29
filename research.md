@@ -5,7 +5,8 @@ Ce document a pour but de montrer quelles recherches ont étaient faites pour ar
 ### Rappel des consignes du jeu
 Le jeu de nim est un jeu qui se joue avec des allumettes, celui se joue avec deux joueurs (dans notre cas un humain et un ordinateur), à chaque tour, le joueur qui doit jouer doit prendre 1, 2 ou 3 allumettes, celui qui prend la dernière allumette gagne (ou perd, mais dans notre cas il gagnera).
 
-## 28/12/26
+## Comment gagner à coup sûr ? 
+> 28/12/26
 
 On sait donc que pour gagner qu'on soit celui qui retire la dernière allumente, voyont donc plusieurs situations pour voir comment gagner à coup sûr:
 > Note un `I` correspond à une allumente
@@ -80,4 +81,83 @@ Nous allons donc à présent essayer de voir comment on pourrait gagner à chaqu
 
 > Note: Dans le programme finit, ce sera l'humain qui choisira le joueur de départ.
 
+Comment choisir le joueur de départ ? 
+- Si le nombre est un multiple de 4 (`nbr_allumettes%4 == 0`) alors notre joueur de départ sera l'humain
+- Sinon ce sera l'ordinateur qui jouera en premier
 
+Nous pouvons donc traduire cela en Python en:
+
+```py
+# nbr_allumettes est notre valeur de départ
+if nbr_allumettes%4 == 0: 
+    res = "L'humain commence"
+else:
+    res = "L'ordinateur commence"
+```
+
+Quelle action faire ensuite ?
+- Si `nbr_allumettes < 4` alors prendre `nbr_allumettes`
+- Si `nbr_allumettes > 4` et que `nbr_allumettes%4 != 0` (dans notre cas, ce sera toujours non égale à 0 donc on ne vérifira pas) alors réduire le nombre d'allumette pour que `nbr_allumettes%4 == 0`
+
+Cela donne donc en Python:
+
+```py
+if nbr_allumettes < 4:
+    nbr_allumettes -= nbr_allumettes
+else:
+    notmult4 = True
+    remove = 1
+    while notmult4:
+        if (nbr_allumettes-remove)%4 == 0:
+            notmult4=False
+        else:
+            remove += 1
+    nbr_allumettes -= remove
+```
+
+En écrivant donc un programme pour jouer au jeu avec un choix de joueur de départ par l'ordinateur, on a donc:
+```py
+def choice_player(nbr_allumettes):
+    if nbr_allumettes%4 == 0: 
+        res = "Human"
+    else:
+        res = "Ordi"
+    return res
+
+def play(nbr_allumettes):
+    player = choice_player(nbr_allumettes)
+    tour = 0
+    while nbr_allumettes != 0:
+        tour += 1
+        print("---")
+        print(f"Tour {tour} - Joueur: {player}")
+        print(f"Allummettes restantes: {nbr_allumettes}")
+        if player == "Human":
+            print("")
+            remove = int(input("Allumettes à retirées: "))
+            if remove >= 1 and remove <= 3:
+                nbr_allumettes -= remove
+                if nbr_allumettes > 0:
+                    player = "Ordi"
+            else:
+                print("Veuillez retirer seulement 1 à 3 allumettes")
+        else:
+            if nbr_allumettes < 4:
+                nbr_allumettes -= nbr_allumettes
+            else:
+                notmult4 = True
+                remove = 1
+                while notmult4:
+                    if (nbr_allumettes-remove)%4 == 0:
+                        notmult4=False
+                    else:
+                        remove += 1
+                nbr_allumettes -= remove
+                player = "Human"
+    if player == "Human":
+        print("Vous avez gagner !")
+    else:
+        print("L'ordinateur a gagné !")
+```
+
+Vous pouvez voir le programme [ici](/research/test1.py)
