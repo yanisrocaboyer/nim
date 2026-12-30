@@ -290,3 +290,35 @@ On a eu comme résultat:
 
 On remarque que le deuxième résultat est différent vu qu'il s'agit d'un multiple de quatre au départ et qu'on retire aléatoirement entre 1 et 3 allumettes. 
 
+## Choix du prochain joueur 
+
+On détermine ensuite quel joueur sera le prochain, pour cela on utilisera la fonction `changer_joueur()` qui prend le paramètre `joueur_en_cours`, on a donc:
+
+```py
+def changer_joueur(joueur_en_cours):
+    """
+    Renvoie le prochain joueur
+    :param joueur_en_cours: (str) Joueur en cours
+    :cu: joueur_en_cours doit être soit 'Human' soit 'Ordi'
+    :return: `Human` ou `Ordi`
+    Exemples:
+    >>> changer_joueur("Human")
+    'Ordi'
+    >>> changer_joueur("Ordi")
+    'Human'
+    >>> changer_joueur("Bla")
+    Traceback (most recent call last):
+    ...
+    AssertionError: joueur_en_cours doit être soit 'Human' soit 'Ordi'
+    >>> changer_joueur(5)
+    Traceback (most recent call last):
+    ...
+    AssertionError: joueur_en_cours doit être une string
+    """
+    assert type(joueur_en_cours) == str, "joueur_en_cours doit être une string"
+    assert joueur_en_cours in ['Human','Ordi'], "joueur_en_cours doit être soit 'Human' soit 'Ordi'"
+    choice = {"Human":"Ordi", "Ordi":"Human"}
+    return choice[joueur_en_cours]
+```
+
+Vous pouvez voir le programme [ici](/research/part5.py)
