@@ -6,7 +6,7 @@ Ce document a pour but de montrer quelles recherches ont étaient faites pour ar
 Le jeu de nim est un jeu qui se joue avec des allumettes, celui se joue avec deux joueurs (dans notre cas un humain et un ordinateur), à chaque tour, le joueur qui doit jouer doit prendre 1, 2 ou 3 allumettes, celui qui prend la dernière allumette gagne (ou perd, mais dans notre cas il gagnera).
 
 ## Comment gagner à coup sûr ? 
-> 28/12/26
+### 28/12/26
 
 On sait donc que pour gagner qu'on soit celui qui retire la dernière allumente, voyont donc plusieurs situations pour voir comment gagner à coup sûr:
 > Note un `I` correspond à une allumente
@@ -160,4 +160,46 @@ def play(nbr_allumettes):
         print("L'ordinateur a gagné !")
 ```
 
-Vous pouvez voir le programme [ici](/research/test1.py)
+Vous pouvez voir le programme [ici](/research/part1.py)
+
+## Choisir le joueur de départ
+
+### 30/12/26
+
+On sait donc comment gagner à coup sûr, revenons maintenant au projet en suivant les consignes. 
+
+D'abord, on nous demande de créer une fonction `choisir_depart()` pour demander à l'humain qui commence, avec comme choix "o" ou "n" (si il donne une autre réponse on lui repose la question).
+
+On peut donc définir cette fonction par:
+```py
+def choisir_depart():
+    """
+    Demande à l'humain s'il veut commencer. Renvoie 'Human' si l'humain commence ou 'Ordi' sinon. 
+    :return: (str) 'Human' ou 'Ordi'
+    """
+    choice = input("Voulez-vous commencer (o/n) ? ")
+    if choice=="o":
+        res="Human"
+    elif choice=="n":
+        res="Ordi"
+    else:
+        res = choisir_depart()
+    return res
+```
+
+Exemples:
+```py
+>>> choisir_depart()
+Voulez-vous commencer (o/n) ? o
+'Human'
+>>> choisir_depart()
+Voulez-vous commencer (o/n) ? o
+'Ordi'
+>>> choisir_depart()
+Voulez-vous commencer (o/n) ? bla
+Voulez-vous commencer (o/n) ? bwah
+Voulez-vous commencer (o/n) ? o
+'Human'
+```
+
+Vous pouvez voir le programme [ici](/research/part2.py)
