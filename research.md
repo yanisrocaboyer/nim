@@ -26,7 +26,7 @@ L'adversaire prendre une allumette <br>
 On prend les trois dernières allumettes <br>
 -> `Aucune allumette restante` 
 
-On peut donc gagner en prenant à chaque fois `4-xA` (`xA` étant le nombre d'allumettes retirées par notre adversaire).
+On peut donc gagner en prenant à chaque fois `4-xA` (`xA` étant le nombre d'allumettes retirer par notre adversaire).
 
 2) Avec 5 allumettes
 
@@ -133,7 +133,6 @@ def play(nbr_allumettes):
         print(f"Tour {tour} - Joueur: {player}")
         print(f"Allummettes restantes: {nbr_allumettes}")
         if player == "Human":
-            print("")
             remove = int(input("Allumettes à retirées: "))
             if remove >= 1 and remove <= 3:
                 nbr_allumettes -= remove
@@ -145,11 +144,10 @@ def play(nbr_allumettes):
             if nbr_allumettes < 4:
                 nbr_allumettes -= nbr_allumettes
             else:
-                notmult4 = True
                 remove = 1
-                while notmult4:
+                while True:
                     if (nbr_allumettes-remove)%4 == 0:
-                        notmult4=False
+                        break
                     else:
                         remove += 1
                 nbr_allumettes -= remove
@@ -177,13 +175,14 @@ def choisir_depart():
     Demande à l'humain s'il veut commencer. Renvoie 'Human' si l'humain commence ou 'Ordi' sinon. 
     :return: (str) 'Human' ou 'Ordi'
     """
-    choice = input("Voulez-vous commencer (o/n) ? ")
-    if choice=="o":
-        res="Human"
-    elif choice=="n":
-        res="Ordi"
-    else:
-        res = choisir_depart()
+    while True:
+        choice = input("Voulez-vous commencer (o/n) ? ")
+        if choice=="o":
+            res="Human"
+            break
+        elif choice=="n":
+            res="Ordi"
+            break
     return res
 ```
 
@@ -203,3 +202,91 @@ Voulez-vous commencer (o/n) ? o
 ```
 
 Vous pouvez voir le programme [ici](/research/part2.py)
+
+## Choix de l'humain
+
+Pour ce qu'il en est du choix de l'humain, on lui demande combien d'allumette il veut retiré, on a déjà un début de code fait dans la [partie 1](/research/part1.py)
+
+```py
+if player == "Human":
+    remove = int(input("Allumettes à retirées: "))
+    if remove >= 1 and remove <= 3:
+        nbr_allumettes -= remove
+        if nbr_allumettes > 0:
+            player = "Ordi"
+    else:
+        print("Veuillez retirer seulement 1 à 3 allumettes")
+```
+
+Mais ici, il nous est demandé de faire ce choix avec une fonction `choix_human` qui prend le paramètre `nbr_allumettes_restantes`, on a donc:
+
+```py
+def choix_human(nbr_allumettes_restantes):
+    """
+    Demande à l'humain combien d'allumettes il veut retirer d'allumettes.
+    :param nbr_allumettes_restantes (int): Nombre d'allumettes à retirer
+    :cu: Le nombre d'allumettes à retirer doit être compris entre 1 et 3
+    :return: Le nombre d'allumettes restantes
+    """
+    while True:
+        remove = input("Combien d'allumettes souhaitez vous enlever ? ")
+        try: 
+            remove = int(remove)
+            if remove >= 1 and remove <= 3:
+                nbr_allumettes_restantes -= remove
+                break
+            else: 
+                print("Veuillez enlever seulement 1 à 3 allumettes")
+        except:
+            print("Veuillez utiliser une valeur possible (1, 2 ou 3)")
+    return nbr_allumettes_restantes 
+```
+
+Vous pouvez voir le programme [ici](/research/part3.py)
+
+## Choix de l'ordinateur
+
+On a déjà un début de code dans la [partie 1](/research/part1.py) pour le choix de l'ordinateur, maintenant il faut l'adapter pour que lui aussi soit dans une fonction et qu'il génère aussi un nombre d'allumettes aléatoire à retiré s'il ne peut pas retirer assez pour qu'il reste un multiple de 4. On utilisera donc la lib `random` avec `random.randint(1,3)` (1 le minimum, 3 le maximum)
+
+On va donc avoir:
+
+```py
+import random
+def choix_ordi(nbr_allumettes_restantes):
+    """
+    Demande à l'ordi combien d'allumettes il veut retirer d'allumettes.
+    :param nbr_allumettes_restantes (int): Nombre d'allumettes à retirer
+    :return: Le nombre d'allumettes restantes
+    """
+    if nbr_allumettes_restantes < 4:
+        nbr_allumettes_restantes -= nbr_allumettes_restantes
+    else:
+        if nbr_allumettes_restantes%4==0:
+            nbr_allumettes_restantes-=random.randint(1,3)
+        else:
+            remove = 1
+            while True:
+                if (nbr_allumettes_restantes-remove)%4 == 0:
+                    break
+                else:
+                    remove += 1
+            nbr_allumettes_restantes -= remove
+    return nbr_allumettes_restantes 
+```
+
+Vous pouvez voir le programme [ici](/research/part4.py)
+
+Exemples:
+
+Avec 
+```python
+print(choix_ordi(9))
+print(choix_ordi(12))
+print(choix_ordi(3))
+```
+
+On a eu comme résultat:
+![Exemple Partie 4](research/img/part4ex.png)
+
+On remarque que le deuxième résultat est différent vu qu'il s'agit d'un multiple de quatre au départ et qu'on retire aléatoirement entre 1 et 3 allumettes. 
+

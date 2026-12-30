@@ -16,7 +16,6 @@ def play(nbr_allumettes):
         print(f"Tour {tour} - Joueur: {player}")
         print(f"Allummettes restantes: {nbr_allumettes}")
         if player == "Human":
-            print("")
             remove = int(input("Allumettes à retirées: "))
             if remove >= 1 and remove <= 3:
                 nbr_allumettes -= remove
@@ -28,11 +27,10 @@ def play(nbr_allumettes):
             if nbr_allumettes < 4:
                 nbr_allumettes -= nbr_allumettes
             else:
-                notmult4 = True
                 remove = 1
-                while notmult4:
+                while True:
                     if (nbr_allumettes-remove)%4 == 0:
-                        notmult4=False
+                        break
                     else:
                         remove += 1
                 nbr_allumettes -= remove
