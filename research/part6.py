@@ -6,7 +6,7 @@ def afficher_depart(joueur_en_cours, nbr_allumettes_restantes):
     :cu: joueur_en_cours doit être soit 'Ordi' soit 'Human' et nbr_allumettes_restantes >= 0
     :return: None
     """
-    assert type(joueur_en_cours) == int, "joueur_en_cours doit être une string"
+    assert type(joueur_en_cours) == str, "joueur_en_cours doit être une string"
     assert joueur_en_cours in ["Human","Ordi"], "joueur_en_cours doit être soit 'Human' soit 'Ordi'"
     assert type(nbr_allumettes_restantes) == int, "nbr_allumettes_restantes doit être un int"
     assert nbr_allumettes_restantes >= 0, "nbr_allumettes_restantes >= 0"
@@ -20,7 +20,7 @@ def afficher_coup(joueur_en_cours, nbr_allumettes_a_retirer):
     :cu: joueur_en_cours doit être soit 'Ordi' soit 'Human' et nbr_allumettes_a_retirer >= 0
     :return: None
     """
-    assert type(joueur_en_cours) == int, "joueur_en_cours doit être une string"
+    assert type(joueur_en_cours) == str, "joueur_en_cours doit être une string"
     assert joueur_en_cours in ["Human","Ordi"], "joueur_en_cours doit être soit 'Human' soit 'Ordi'"
     assert type(nbr_allumettes_a_retirer) == int, "nbr_allumettes_a_retirer doit être un int"
     assert nbr_allumettes_a_retirer >= 0, "nbr_allumettes_a_retirer >= 0"
@@ -33,6 +33,6 @@ def afficher_victoire(joueur_en_cours):
     :cu: joueur_en_cours doit être soit 'Ordi' soit 'Human'
     :return: None
     """
-    assert type(joueur_en_cours) == int, "joueur_en_cours doit être une string"
+    assert type(joueur_en_cours) == str, "joueur_en_cours doit être une string"
     assert joueur_en_cours in ["Human","Ordi"], "joueur_en_cours doit être soit 'Human' soit 'Ordi'"
     print(f"{joueur_en_cours} a gagné !")
