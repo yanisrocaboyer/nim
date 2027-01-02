@@ -8,19 +8,11 @@ def choix_ordi(nbr_allumettes_restantes):
     """
     if nbr_allumettes_restantes < 4:
         nbr_allumettes_restantes -= nbr_allumettes_restantes
+    elif nbr_allumettes_restantes%4==0:
+        nbr_allumettes_restantes-=random.randint(1,3)
     else:
-        if nbr_allumettes_restantes%4==0:
-            nbr_allumettes_restantes-=random.randint(1,3)
-        else:
-            remove = 1
-            while True:
-                if (nbr_allumettes_restantes-remove)%4 == 0:
-                    break
-                else:
-                    remove += 1
-            nbr_allumettes_restantes -= remove
+        nbr_allumettes_restantes -= nbr_allumettes_restantes%4
     return nbr_allumettes_restantes 
-
 
 print(choix_ordi(9))
 print(choix_ordi(12))

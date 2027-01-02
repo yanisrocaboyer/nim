@@ -105,14 +105,7 @@ Cela donne donc en Python:
 if nbr_allumettes < 4:
     nbr_allumettes -= nbr_allumettes
 else:
-    notmult4 = True
-    remove = 1
-    while notmult4:
-        if (nbr_allumettes-remove)%4 == 0:
-            notmult4=False
-        else:
-            remove += 1
-    nbr_allumettes -= remove
+    nbr_allumettes -= nbr_allumettes%4
 ```
 
 En écrivant donc un programme pour jouer au jeu avec un choix de joueur de départ par l'ordinateur, on a donc:
@@ -144,13 +137,7 @@ def play(nbr_allumettes):
             if nbr_allumettes < 4:
                 nbr_allumettes -= nbr_allumettes
             else:
-                remove = 1
-                while True:
-                    if (nbr_allumettes-remove)%4 == 0:
-                        break
-                    else:
-                        remove += 1
-                nbr_allumettes -= remove
+                nbr_allumettes -= nbr_allumettes%4
                 player = "Human"
     if player == "Human":
         print("Vous avez gagner !")
